@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futsal Booking System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>⚽ Futsal Booking</h2>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#venues">Futsals</a>
+        <a href="#booking">Book Now</a>
+        <a href="#myBookings">My Bookings</a>
+        <button onclick="showLogin()">Admin</button>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Find Your Game. Book Your Court.</h1>
+    <p>Discover futsal venues and book your favourite court easily.</p>
+    <a href="#venues" class="btn">Explore Futsals</a>
+</section>
+
+<section id="venues">
+    <h2>Available Futsal Venues</h2>
+    <input id="search" placeholder="Search by name or location..." oninput="displayFutsals()">
+    <div id="futsalList" class="cards"></div>
+</section>
+
+<section id="booking">
+    <h2>Book Your Futsal</h2>
+    <form id="bookingForm">
+        <input id="customerName" placeholder="Your Name" required>
+        <input id="customerPhone" placeholder="Phone Number" required>
+        <select id="futsalSelect" required>
+            <option value="">Select Futsal</option>
+        </select>
+        <input type="date" id="bookingDate" required>
+        <select id="bookingTime" required>
+            <option value="">Select Time</option>
+        </select>
+        <button class="btn">Confirm Booking</button>
+    </form>
+</section>
+
+<section id="myBookings">
+    <h2>My Bookings</h2>
+    <div id="bookingList"></div>
+</section>
+
+<!-- Admin Login -->
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeLogin()">×</span>
+        <h2>Admin Login</h2>
+        <input id="adminUser" placeholder="Username">
+        <input id="adminPass" type="password" placeholder="Password">
+        <button onclick="login()" class="btn">Login</button>
+        <p id="loginMessage"></p>
+    </div>
+</div>
+
+<!-- Admin Dashboard -->
+<section id="adminPanel">
+    <div class="admin-header">
+        <h2>Admin Dashboard</h2>
+        <button onclick="logout()">Logout</button>
+    </div>
+
+    <div class="stats">
+        <div>Total Futsals: <b id="totalFutsals">0</b></div>
+        <div>Total Bookings: <b id="totalBookings">0</b></div>
+        <div>Customers: <b id="totalCustomers">0</b></div>
+        <div>Revenue: Rs. <b id="totalRevenue">0</b></div>
+    </div>
+
+    <h3>Manage Futsals</h3>
+    <form id="futsalForm">
+        <input type="hidden" id="editFutsalId">
+        <input id="newFutsalName" placeholder="Futsal Name" required>
+        <input id="newFutsalLocation" placeholder="Location" required>
+        <input id="newFutsalPrice" type="number" placeholder="Price" required>
+        <button class="btn">Save Futsal</button>
+    </form>
+
+    <div id="futsalTable"></div>
+
+    <h3>Manage Bookings</h3>
+    <div id="adminBookings"></div>
+
+    <h3>Customer Information</h3>
+    <div id="customerTable"></div>
+</section>
+
+<footer>
+    <p>© 2026 Futsal Booking System | All Rights Reserved</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
